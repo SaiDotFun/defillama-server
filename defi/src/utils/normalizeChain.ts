@@ -3163,10 +3163,11 @@ export const chainCoingeckoIds = {
     twitter: "HyperliquidX",
     url: "https://hyperliquid.xyz/"
   },
-  "Nibiru": {
+  "Sai L1": {
     geckoId: "nibiru",
     symbol: "NIBI",
     cmcId: "28508",
+    github: ["SaiDotFun"],
     twitter: "NibiruChain",
     url: "https://nibiru.fi",
     chainId: 6900,
@@ -4941,6 +4942,7 @@ const chainLabelMap = {
   "zklink": "zkLink",
   "bitkub": "Bitkub",
   "lyra": "Lyra Chain",
+  "nibiru": "Nibiru",
   "fuel": "Fuel",
   "op_bnb": "Op_Bnb",
   "hydradx": "HydraDX",
@@ -5145,6 +5147,7 @@ const newChainLabelMap = {
   "zklink": "zkLink Nova",
   "bitkub": "KUB",
   "lyra": "Derive Chain",
+  "nibiru": "Sai L1",
   "fuel": "Fuel Ignition",
   "op_bnb": "opBNB",
   "hydradx": "Hydration",
