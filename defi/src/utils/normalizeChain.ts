@@ -3167,6 +3167,7 @@ export const chainCoingeckoIds = {
     geckoId: "nibiru",
     symbol: "NIBI",
     cmcId: "28508",
+    github: ["SaiDotFun"],
     twitter: "NibiruChain",
     url: "https://nibiru.fi",
     chainId: 6900,
