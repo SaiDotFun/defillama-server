@@ -1,4 +1,7 @@
-import { getChainDisplayName, addToChains, isDoubleCounted } from './normalizeChain'
+import {
+    addToChains, chainCoingeckoIds, chainNameToIdMap, currentChainLabelsList,
+    getChainDisplayName, getChainIdFromDisplayName, isDoubleCounted, transformNewChainName
+} from './normalizeChain'
 
 const tests = [
     ["gochain", "GoChain"],
@@ -15,6 +18,20 @@ test("getChainDisplayName", () => {
 test("getChainDisplayName useNewChainNames", () => {
     expect(getChainDisplayName("bsc", false)).toBe("Binance")
     expect(getChainDisplayName("bsc", true)).toBe("BSC")
+})
+
+test("Sai L1 keeps the nibiru key and legacy Nibiru label", () => {
+    expect(getChainDisplayName("nibiru", true)).toBe("Sai L1")
+    expect(getChainDisplayName("nibiru", false)).toBe("Nibiru")
+    expect(transformNewChainName("Nibiru")).toBe("Sai L1")
+    for (const label of ["Nibiru", "Sai L1"]) {
+        expect(getChainIdFromDisplayName(label)).toBe("nibiru")
+        expect(chainNameToIdMap[label]).toBe("nibiru")
+    }
+    expect(getChainIdFromDisplayName("Sai L1-staking")).toBe("nibiru-staking")
+    expect(chainCoingeckoIds["Sai L1"]).toBe(chainCoingeckoIds.Nibiru)
+    expect(chainCoingeckoIds["Sai L1"].chainId).toBe(6900)
+    expect(currentChainLabelsList.filter(label => chainCoingeckoIds[label].chainId === 6900)).toEqual(["Sai L1"])
 })
 
 test("addToChains", () => {
